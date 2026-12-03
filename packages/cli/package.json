@@ -1,0 +1,10 @@
+{
+  "name": "@garkpit/relayer-cli",
+  "version": "0.1.0",
+  "description": "The relayer command: list, check, pair and run Relays.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": { "relayer": "./src/main.ts" },
+  "dependencies": { "@garkpit/relayer-core": "workspace:*", "@garkpit/mediator": "workspace:*" }
+}

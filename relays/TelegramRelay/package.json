@@ -1,0 +1,9 @@
+{
+  "name": "@garkpit/relay-telegram",
+  "version": "0.1.0",
+  "description": "The Telegram Relay for Relayer: text messages in, text replies out.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@garkpit/relayer-core": "workspace:*", "grammy": "^1.48.0" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@garkpit/relayer-core",
+  "version": "0.1.0",
+  "description": "The Relay contract, manifest checker, pairing, and message handling for Relayer.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./spec": "./src/spec.ts" },
+  "dependencies": { "@garkpit/mediator": "workspace:*", "zod": "^4.6.7" }
+}

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["bun-types", "node"],
+    "verbatimModuleSyntax": true
+  },
+  "include": ["packages/core/src/**/*.ts", "packages/cli/src/**/*.ts", "relays/*/Tools/**/*.ts", "bin/**/*.ts"]
+}

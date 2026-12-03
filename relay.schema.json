@@ -1,0 +1,106 @@
+{
+	"$id": "https://github.com/garkpit/Relayer/blob/main/relay.schema.json",
+	"title": "Relay manifest (relay.json)",
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"relay": {
+			"type": "number",
+			"const": 1
+		},
+		"name": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9-]{1,31}$"
+		},
+		"version": {
+			"type": "string",
+			"pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+		},
+		"title": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 40
+		},
+		"description": {
+			"type": "string",
+			"minLength": 10,
+			"maxLength": 300
+		},
+		"transport": {
+			"type": "string",
+			"enum": [
+				"long-poll",
+				"webhook",
+				"socket",
+				"local"
+			]
+		},
+		"entry": {
+			"type": "string"
+		},
+		"secrets": {
+			"maxItems": 16,
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+					},
+					"description": {
+						"type": "string",
+						"minLength": 10,
+						"maxLength": 300
+					},
+					"required": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"name",
+					"description",
+					"required"
+				],
+				"additionalProperties": false
+			}
+		},
+		"permissions": {
+			"type": "object",
+			"properties": {
+				"network": {
+					"maxItems": 32,
+					"type": "array",
+					"items": {
+						"type": "string",
+						"pattern": "^(?:\\*\\.)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$"
+					}
+				},
+				"listen": {
+					"type": "integer",
+					"minimum": 1024,
+					"maximum": 65535
+				}
+			},
+			"required": [
+				"network"
+			],
+			"additionalProperties": false
+		}
+	},
+	"required": [
+		"relay",
+		"name",
+		"version",
+		"title",
+		"description",
+		"transport",
+		"entry",
+		"secrets",
+		"permissions"
+	],
+	"additionalProperties": false
+}
