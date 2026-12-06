@@ -12,5 +12,5 @@
     "types": ["bun-types", "node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["packages/core/src/**/*.ts", "packages/cli/src/**/*.ts", "relays/*/Tools/**/*.ts", "bin/**/*.ts"]
+  "include": ["packages/core/src/**/*.ts", "packages/cli/src/**/*.ts", "relays/*/Tools/**/*.ts", "bin/**/*.ts", "ops/**/*.ts"]
 }

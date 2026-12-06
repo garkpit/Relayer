@@ -10,7 +10,9 @@
     "test": "bun test packages relays",
     "docs": "bun packages/cli/src/docs.ts",
     "docs:check": "bun packages/cli/src/docs.ts --check",
-    "check": "bun run typecheck && bun run test && bun run docs:check",
+    "check": "bun run typecheck && bun run test && bun run docs:check && bun run cheatsheet:check",
+    "cheatsheet": "bun ops/cheatsheet.ts",
+    "cheatsheet:check": "test ! -f ops/cheatsheet.ts || bun ops/cheatsheet.ts --check",
     "install:bin": "bun bin/install.ts"
   },
   "devDependencies": {

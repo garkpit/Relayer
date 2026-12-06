@@ -19,8 +19,17 @@ There are two parts:
 The contract a Relay follows is one page: [SPEC.md](SPEC.md).
 
 **Status:** version 0.1, first working slice. It passes its tests and answers one person's real
-Telegram bot through the real Claude Code on a Mac. It has had a day of use, not months: expect rough
-edges, and please report them.
+Telegram bot through the real Claude Code on a Mac. It has had a few days of use, not months: expect
+rough edges, and please report them. That Mac runs LifeOS 7.40.4. Relayer was built against the folder
+layout of LifeOS 8.761.0 and changes no LifeOS file, but it has not yet been run on a version 8 install.
+
+**On LifeOS 8, look at [`lifeos8/`](lifeos8) first.** That folder is a different thing from Relayer: a
+set of changes to LifeOS 8.761.0's own texting bridge that adds Telegram to it, with an installer that
+can put every file back. It does not use Relayer's contract, pairing or command, and on LifeOS 8 it
+does the job Relayer's Telegram Relay does on earlier versions. It is built on LifeOS pull request
+3160 by photomohsen. It has been tested on one Mac by one person, on LifeOS 8.761.0 only, and it is
+not part of LifeOS or endorsed by its author. Its own [README](lifeos8/README.md) says what is proved
+and what is not.
 
 ## What it does for you
 
@@ -167,3 +176,8 @@ The Telegram Relay is ported from the Telegram module LifeOS itself shipped up t
 (MIT, Copyright (c) 2025 Daniel Miessler). An unchanged copy of that module, with its licence and
 where it came from, is kept in [`vendor/pulse-telegram`](vendor/pulse-telegram) for reference. It talks
 to Telegram with [grammY](https://grammy.dev) (MIT).
+
+[`lifeos8/`](lifeos8) holds patches to LifeOS (MIT, Copyright (c) 2025-2026 Daniel Miessler). The first
+four are the commits of [LifeOS pull request 3160](https://github.com/danielmiessler/LifeOS/pull/3160)
+by photomohsen, unchanged and under their name. `lifeos8/stock/` is an unchanged copy of LifeOS's
+Security Rings folder. [`lifeos8/README.md`](lifeos8/README.md) has the full list of who wrote what.
